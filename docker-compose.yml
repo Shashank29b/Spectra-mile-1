@@ -1,0 +1,29 @@
+# Local services for the sandbox: Postgres (database) and RustFS (an S3-compatible object store).
+# Django and Vue run on your machine; only the data services live in containers.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: inspections
+      POSTGRES_USER: inspections
+      POSTGRES_PASSWORD: inspections
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inspections"]
+      interval: 3s
+      retries: 10
+
+  # RustFS: an open-source S3-compatible server (MinIO's free Docker images were withdrawn).
+  # The bucket and its CORS rule are created by `python manage.py setup_bucket` (Phase 4).
+  s3:
+    image: rustfs/rustfs
+    environment:
+      RUSTFS_ACCESS_KEY: devkey
+      RUSTFS_SECRET_KEY: devsecret123
+    ports: ["9000:9000", "9001:9001"]   # 9000 = S3 API, 9001 = web console
+    volumes: [s3data:/data]
+
+volumes:
+  pgdata:
+  s3data:
