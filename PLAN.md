@@ -8,16 +8,16 @@ Rule: one step = one small commit. Don't start the next step until the current o
 ## Phase 0 — Setup
 - [x] **0.1** Add yourself to the docker group: `sudo usermod -aG docker $USER`, then log out and back in. Check: `docker ps` works without sudo.
 - [x] **0.2** Project folder with `.gitignore` and `docker-compose.yml` (Postgres + RustFS).
-- [ ] **0.3** `docker compose up -d`. Check: Postgres is healthy and RustFS answers on http://localhost:9000.
+- [x] **0.3** `docker compose up -d`. Check: Postgres is healthy and RustFS answers on http://localhost:9000.
 - [x] **0.4** Back-end venv with django, djangorestframework, psycopg, boto3, python-dotenv, django-cors-headers, pytest, pytest-django and moto. Save the list to `requirements.txt`.
-- [ ] **0.5** `git init` and the first commit ("chore: scaffold sandbox project").
+- [x] **0.5** `git init` and the first commit ("chore: scaffold sandbox project").
 
 ## Phase 1 — Back end: the Inspection model
-- [ ] **1.1** `django-admin startproject config .` plus `startapp inspections`.
-- [ ] **1.2** `settings.py` reads `.env` (DB, S3 endpoint/keys/bucket, CORS origin). Add `.env.example` with dummy values. Check: `.env` is ignored by git.
-- [ ] **1.3** Point Django at Postgres. Check: `python manage.py migrate` runs without errors.
-- [ ] **1.4** `Inspection` model with `title`, `notes` (blank), `latitude`/`longitude` (nullable decimals), `s3_key` (unique), `content_type`, `created_at` and `updated_at`.
-- [ ] **1.5** Constraints: latitude must be between −90 and 90, longitude between −180 and 180, and lat/lng are either both set or both null. Check: a migration is created and applied.
+- [x] **1.1** `django-admin startproject config .` plus `startapp inspections`.
+- [x] **1.2** `settings.py` reads `.env` (DB, S3 endpoint/keys/bucket, CORS origin). Add `.env.example` with dummy values. Check: `.env` is ignored by git.
+- [x] **1.3** Point Django at Postgres. Check: `python manage.py migrate` runs without errors.
+- [x] **1.4** `Inspection` model with `title`, `notes` (blank), `latitude`/`longitude` (nullable decimals), `s3_key` (unique), `content_type`, `created_at` and `updated_at`.
+- [x] **1.5** Constraints: latitude must be between −90 and 90, longitude between −180 and 180, and lat/lng are either both set or both null. Check: a migration is created and applied.
 - [ ] **1.6** Register the model in the admin. Check: you can add a row by hand in /admin.
 
 ## Phase 2 — Back end: CRUD API (no S3 yet)
